@@ -1,3 +1,5 @@
+<<<<<<< HEAD
+
 # VideoTube Backend
 
 A YouTube-style backend REST API built with Node.js, Express, MongoDB, and Cloudinary. It supports user authentication, channels, videos, comments, likes, tweets, playlists, subscriptions, watch history, and channel analytics.
@@ -90,102 +92,102 @@ All routes are prefixed with `/api/v1`.
 
 ### Health Check
 
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| GET | `/healthcheck` | Check that the API is running |
+| Method | Endpoint       | Description                   |
+| ------ | -------------- | ----------------------------- |
+| GET    | `/healthcheck` | Check that the API is running |
 
 ### Users
 
-| Method | Endpoint | Description | Authentication |
-| --- | --- | --- | --- |
-| POST | `/users/register` | Register a user with avatar and optional cover image | No |
-| POST | `/users/login` | Log in | No |
-| POST | `/users/logout` | Log out | Yes |
-| POST | `/users/refresh-token` | Refresh access tokens | Refresh token |
-| POST | `/users/change-password` | Change password | Yes |
-| GET | `/users/current-user` | Get the current user | Yes |
-| PATCH | `/users/update-account` | Update account details | Yes |
-| PATCH | `/users/avatar` | Update avatar | Yes |
-| PATCH | `/users/cover-image` | Update cover image | Yes |
-| GET | `/users/c/:username` | Get a channel profile | Yes |
-| GET | `/users/history` | Get watch history | Yes |
+| Method | Endpoint                 | Description                                          | Authentication |
+| ------ | ------------------------ | ---------------------------------------------------- | -------------- |
+| POST   | `/users/register`        | Register a user with avatar and optional cover image | No             |
+| POST   | `/users/login`           | Log in                                               | No             |
+| POST   | `/users/logout`          | Log out                                              | Yes            |
+| POST   | `/users/refresh-token`   | Refresh access tokens                                | Refresh token  |
+| POST   | `/users/change-password` | Change password                                      | Yes            |
+| GET    | `/users/current-user`    | Get the current user                                 | Yes            |
+| PATCH  | `/users/update-account`  | Update account details                               | Yes            |
+| PATCH  | `/users/avatar`          | Update avatar                                        | Yes            |
+| PATCH  | `/users/cover-image`     | Update cover image                                   | Yes            |
+| GET    | `/users/c/:username`     | Get a channel profile                                | Yes            |
+| GET    | `/users/history`         | Get watch history                                    | Yes            |
 
 ### Videos
 
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| GET | `/videos` | Get videos with optional query filters |
-| POST | `/videos` | Publish a video |
-| GET | `/videos/:videoId` | Get a video and add it to watch history |
-| PATCH | `/videos/:videoId` | Update a video |
-| DELETE | `/videos/:videoId` | Delete a video |
-| PATCH | `/videos/toggle/publish/:videoId` | Toggle video publish status |
+| Method | Endpoint                          | Description                             |
+| ------ | --------------------------------- | --------------------------------------- |
+| GET    | `/videos`                         | Get videos with optional query filters  |
+| POST   | `/videos`                         | Publish a video                         |
+| GET    | `/videos/:videoId`                | Get a video and add it to watch history |
+| PATCH  | `/videos/:videoId`                | Update a video                          |
+| DELETE | `/videos/:videoId`                | Delete a video                          |
+| PATCH  | `/videos/toggle/publish/:videoId` | Toggle video publish status             |
 
 All video routes require authentication.
 
 ### Comments
 
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| GET | `/comments/:videoId` | Get comments for a video |
-| POST | `/comments/:videoId` | Add a comment |
-| PATCH | `/comments/c/:commentId` | Update a comment |
-| DELETE | `/comments/c/:commentId` | Delete a comment |
+| Method | Endpoint                 | Description              |
+| ------ | ------------------------ | ------------------------ |
+| GET    | `/comments/:videoId`     | Get comments for a video |
+| POST   | `/comments/:videoId`     | Add a comment            |
+| PATCH  | `/comments/c/:commentId` | Update a comment         |
+| DELETE | `/comments/c/:commentId` | Delete a comment         |
 
 All comment routes require authentication.
 
 ### Likes
 
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| POST | `/likes/toggle/v/:videoId` | Toggle a video like |
-| POST | `/likes/toggle/c/:commentId` | Toggle a comment like |
-| POST | `/likes/toggle/t/:tweetId` | Toggle a tweet like |
-| GET | `/likes/videos` | Get liked videos |
+| Method | Endpoint                     | Description           |
+| ------ | ---------------------------- | --------------------- |
+| POST   | `/likes/toggle/v/:videoId`   | Toggle a video like   |
+| POST   | `/likes/toggle/c/:commentId` | Toggle a comment like |
+| POST   | `/likes/toggle/t/:tweetId`   | Toggle a tweet like   |
+| GET    | `/likes/videos`              | Get liked videos      |
 
 All like routes require authentication.
 
 ### Tweets
 
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| POST | `/tweets` | Create a tweet |
-| GET | `/tweets/user/:userId` | Get tweets by user |
-| PATCH | `/tweets/:tweetId` | Update a tweet |
-| DELETE | `/tweets/:tweetId` | Delete a tweet |
+| Method | Endpoint               | Description        |
+| ------ | ---------------------- | ------------------ |
+| POST   | `/tweets`              | Create a tweet     |
+| GET    | `/tweets/user/:userId` | Get tweets by user |
+| PATCH  | `/tweets/:tweetId`     | Update a tweet     |
+| DELETE | `/tweets/:tweetId`     | Delete a tweet     |
 
 All tweet routes require authentication.
 
 ### Playlists
 
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| POST | `/playlist` | Create a playlist |
-| GET | `/playlist/:playlistId` | Get a playlist |
-| PATCH | `/playlist/:playlistId` | Update a playlist |
-| DELETE | `/playlist/:playlistId` | Delete a playlist |
-| PATCH | `/playlist/add/:videoId/:playlistId` | Add a video |
-| PATCH | `/playlist/remove/:videoId/:playlistId` | Remove a video |
-| GET | `/playlist/user/:userId` | Get playlists for a user |
+| Method | Endpoint                                | Description              |
+| ------ | --------------------------------------- | ------------------------ |
+| POST   | `/playlist`                             | Create a playlist        |
+| GET    | `/playlist/:playlistId`                 | Get a playlist           |
+| PATCH  | `/playlist/:playlistId`                 | Update a playlist        |
+| DELETE | `/playlist/:playlistId`                 | Delete a playlist        |
+| PATCH  | `/playlist/add/:videoId/:playlistId`    | Add a video              |
+| PATCH  | `/playlist/remove/:videoId/:playlistId` | Remove a video           |
+| GET    | `/playlist/user/:userId`                | Get playlists for a user |
 
 All playlist routes require authentication.
 
 ### Subscriptions
 
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| GET | `/subscriptions/c/:channelId` | Get channel subscribers |
-| POST | `/subscriptions/c/:channelId` | Toggle channel subscription |
-| GET | `/subscriptions/u/:subscriberId` | Get channels subscribed to by a user |
+| Method | Endpoint                         | Description                          |
+| ------ | -------------------------------- | ------------------------------------ |
+| GET    | `/subscriptions/c/:channelId`    | Get channel subscribers              |
+| POST   | `/subscriptions/c/:channelId`    | Toggle channel subscription          |
+| GET    | `/subscriptions/u/:subscriberId` | Get channels subscribed to by a user |
 
 All subscription routes require authentication.
 
 ### Dashboard
 
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| GET | `/dashboard/stats` | Get channel statistics |
-| GET | `/dashboard/videos` | Get channel videos |
+| Method | Endpoint            | Description            |
+| ------ | ------------------- | ---------------------- |
+| GET    | `/dashboard/stats`  | Get channel statistics |
+| GET    | `/dashboard/videos` | Get channel videos     |
 
 All dashboard routes require authentication.
 
@@ -212,3 +214,8 @@ postman/         Postman assets
 - Request bodies are limited to 16 KB.
 - CORS credentials and origins are configured through `CORS_ORIGIN`.
 - Keep `.env` out of source control.
+  \=======
+
+# Youtube-Backend
+
+> > > > > > > 6dfa0ab97f1ecc5a98eb39d69ce549e20da3f4b4
